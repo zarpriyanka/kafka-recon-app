@@ -1,0 +1,36 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: recon-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: recon-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+
+recon:
+  topics:
+    trades: trades
+    settlements: settlements
+    breaks: recon-breaks
+  match-timeout-ms: 30000      # how long to wait for the other side before raising a break
+  sweep-interval-ms: 5000      # how often to check for timed-out trades/settlements
+  amount-tolerance: 0.01       # allowed rounding difference on settlement amount
+  security:
+    # No defaults on purpose: the app refuses to start if these are not set.
+    analyst-password: ${ANALYST_PASSWORD}
+    admin-password: ${ADMIN_PASSWORD}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

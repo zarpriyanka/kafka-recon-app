@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: trade-producer
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        spring.json.add.type.headers: false
+
+recon:
+  topics:
+    trades: trades
+    settlements: settlements
+  simulator:
+    interval-ms: 2000          # how often a new trade is generated
+    missing-settlement-rate: 0.10   # 10% of trades never get a settlement
+    mismatch-rate: 0.10             # 10% of settlements have a wrong quantity

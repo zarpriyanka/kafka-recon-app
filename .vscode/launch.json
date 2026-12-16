@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run trade-producer",
+      "request": "launch",
+      "mainClass": "com.priyanka.recon.producer.TradeProducerApplication",
+      "projectName": "trade-producer"
+    },
+    {
+      "type": "java",
+      "name": "Run recon-service",
+      "request": "launch",
+      "mainClass": "com.priyanka.recon.service.ReconServiceApplication",
+      "projectName": "recon-service",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run both",
+      "configurations": ["Run recon-service", "Run trade-producer"]
+    }
+  ]
+}
