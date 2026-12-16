@@ -1,7 +1,10 @@
 # Real-Time Trade Reconciliation App
 
-An event-driven system that reconciles trades against settlements in real time using Kafka.
+An event-driven system that reconciles trades against settlements in real time, instead of waiting for an end-of-day batch.
 
+A producer simulates trades and settlements and publishes them to Kafka. The recon service matches them by trade ID in whichever order they arrive, and raises a break when the quantity or amount differs, or when one side doesn't arrive within 30 seconds. Breaks are published to their own Kafka topic and served through a REST API, where analysts can view them and only admins can resolve them.
+
+Stack: Java 17, Spring Boot, Apache Kafka, Spring Security, Docker, Kubernetes
 ## Architecture (target)
 
 ```
