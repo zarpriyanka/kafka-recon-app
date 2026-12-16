@@ -31,7 +31,13 @@ flowchart LR
 
 ## Screenshots
 
+![Reconciliation stats](docs/images/stats.png)
 
+![Open breaks](docs/images/breaks1.png)
+
+![More open breaks](docs/images/breaks2.png)
+
+![Pods running on EC2](docs/images/pods.png)
 
 ## API and roles
 
