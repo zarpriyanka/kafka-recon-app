@@ -1,0 +1,5 @@
+# A separate area in the cluster, so everything is easy to find and delete
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: recon

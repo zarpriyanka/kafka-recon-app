@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trade-producer
+  namespace: recon
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trade-producer
+  template:
+    metadata:
+      labels:
+        app: trade-producer
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: trade-producer
+          image: trade-producer:local
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }
+          env:
+            - { name: KAFKA_BOOTSTRAP_SERVERS, value: "kafka:9092" }
